@@ -16,6 +16,7 @@ from fundus.parser.utility import (
 
 class JyllandsPostenParser(ParserProxy):
     class V1(BaseParser):
+        VALID_UNTIL = datetime.date(2026, 11, 24)
         _paragraph_selector = XPath(
             "//section/article/div[contains(@class, 'c-article-inline')]"
             "/div[contains(@class, 'c-article-inline')]"
@@ -67,3 +68,32 @@ class JyllandsPostenParser(ParserProxy):
                 paragraph_selector=self._paragraph_selector,
                 author_selector=re.compile(r"\s*(Foto|Arkivfoto):\s*(?P<credits>.*)\.?"),
             )
+
+    class V1_1(V1):
+        _summary_selector = XPath(
+            "//article/header//p[contains(@class, 'font-serif-text')]"
+            " | //article//aside//ul[contains(@class, 'bullet-list')]/li"
+        )
+        _subheadline_selector = XPath(
+            "//section/article/div[contains(@class, 'c-article-inline')]"
+            "/div[contains(@class, 'c-article-inline')]"
+            "/div[contains(@class, 'c-article-inline')]"
+            "/div/div/h3 | "
+            "//article/h3 | "
+            "//article/h2[contains(@class, 'container-text')]"
+        )
+
+        def _base_setup(self, html: str) -> None:
+            super()._base_setup(html)
+            # The site streams parts of the page (e.g. images) via React suspense boundaries: the content of a
+            # placeholder <template id="B:x"> is delivered later in the document as <div hidden id="S:x">.
+            # Move streamed segments back into place so they are found at their actual position.
+            doc = self.precomputed.doc
+            for template in doc.xpath("//template[starts-with(@id, 'B:')]"):
+                segments = doc.xpath(f"//div[@hidden][@id='S:{template.get('id')[2:]}']")
+                if not segments or (parent := template.getparent()) is None:
+                    continue
+                segment = segments[0]
+                segment.attrib.pop("hidden", None)
+                segment.tail = template.tail
+                parent.replace(template, segment)
