@@ -15,6 +15,7 @@ from fundus.parser.utility import (
 
 class DiePresseParser(ParserProxy):
     class V1(BaseParser):
+        VALID_UNTIL = datetime.date(2026, 11, 24)
         _paragraph_selector = XPath(
             r"//div[@id='article-body']/p[text() and not(@class or re:test(string(.), '^\s*\(.+\)\s*$'))]",
             namespaces={"re": "http://exslt.org/regular-expressions"},
@@ -55,3 +56,9 @@ class DiePresseParser(ParserProxy):
                 caption_selector=XPath("./ancestor::figure//figcaption//span[not(@class)]"),
                 author_selector=XPath("./ancestor::figure//figcaption//span[@class]"),
             )
+
+    class V1_1(V1):
+        # keywords are no longer provided by the site
+        @attribute(deprecated=datetime.date(2026, 11, 25))
+        def topics(self) -> List[str]:
+            return generic_topic_parsing(self.precomputed.meta.get("keywords"))
