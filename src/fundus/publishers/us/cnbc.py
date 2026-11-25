@@ -15,6 +15,7 @@ from fundus.parser.utility import (
 
 class CNBCParser(ParserProxy):
     class V1(BaseParser):
+        VALID_UNTIL = datetime.date(2026, 11, 24)
         _subheadline_selector: CSSSelector = CSSSelector("div[data-module = 'ArticleBody'] > h2")
         _paragraph_selector: XPath = XPath("//div[@data-module='ArticleBody'] / div[@class='group'] / p[text()]")
         _key_points_selector: CSSSelector = CSSSelector("div.RenderKeyPoints-list li")
@@ -62,3 +63,16 @@ class CNBCParser(ParserProxy):
                     "./ancestor::div[@class='InlineImage-wrapper']//div[@class='InlineImage-imageEmbedCredit']")
             )
         """
+
+    class V1_1(V1):
+        # the article body is now wrapped in a metered paywall preview container
+        _subheadline_selector: CSSSelector = CSSSelector(
+            "div[data-module = 'ArticleBody'] > h2, "
+            "div[data-module = 'ArticleBody'] > div.ArticleBody-meteredPaywallPreview > h2, "
+            "div[data-module = 'ArticleBody'] div.group > h3.ArticleBody-smallSubtitle"
+        )
+        _paragraph_selector: XPath = XPath(
+            "//div[@data-module='ArticleBody']"
+            "/div[@class='ArticleBody-meteredPaywallPreview']/div[@class='group']/p[text()]"
+            " | //div[@data-module='ArticleBody']/div[@class='group']/p[text()]"
+        )
