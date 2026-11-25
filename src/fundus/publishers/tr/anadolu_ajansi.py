@@ -83,6 +83,7 @@ class AnadoluAjansiParser(ParserProxy):
             )
 
     class V2(BaseParser):
+        VALID_UNTIL = datetime.date(2026, 11, 24)
         _paragraph_selector = XPath("//div[@dir]/p")
         _subheadline_selector = XPath("//div[@dir]/h2")
         _summary_selector = XPath("//span[contains(@class, 'text-descriptionColor')]")
@@ -123,3 +124,12 @@ class AnadoluAjansiParser(ParserProxy):
                 caption_selector=XPath("./ancestor::figure/figcaption"),
                 author_selector=re.compile(r"(?i)Fotoğraf\s*:(?P<credits>.*)$"),
             )
+
+    class V2_1(V2):
+        # 'text-descriptionColor' is now also used by category labels of teasers below the article
+        _summary_selector = XPath("//span[contains(@class, 'category-detail-description')]")
+
+        # keywords are no longer provided by the site
+        @attribute(deprecated=datetime.date(2026, 11, 25))
+        def topics(self) -> List[str]:
+            return generic_topic_parsing(self.precomputed.ld.xpath_search("//NewsArticle/keywords"))
