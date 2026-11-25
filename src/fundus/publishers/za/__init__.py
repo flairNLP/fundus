@@ -6,7 +6,7 @@ from fundus.publishers.za.ilanga import IlangaParser
 from fundus.publishers.za.independent_online import IndependentOnlineParser
 from fundus.publishers.za.the_citizen import TheCitizenParser
 from fundus.publishers.za.times_live import TimesLiveParser
-from fundus.scraping.filter import inverse, lor, regex_filter
+from fundus.scraping.filter import inverse, regex_filter
 from fundus.scraping.url import NewsMap, RSSFeed, Sitemap
 
 
@@ -104,12 +104,10 @@ class ZA(metaclass=PublisherGroup):
         domain="https://www.isolezwelesixhosa.co.za/",
         parser=IndependentOnlineParser,
         sources=[
-            Sitemap(
-                "https://isolezwelesixhosa.co.za/sitemap/",
-                sitemap_filter=lor(inverse(regex_filter("/isolezwe-lesixhosa/")), regex_filter("english")),
-                languages={"xh"},
-            ),
+            Sitemap("https://isolezwelesixhosa.co.za/sitemap/", languages={"xh"}),
         ],
+        # the sitemap also lists section and static pages; articles carry a date in their slug
+        url_filter=inverse(regex_filter(r"/\d{4}-\d{2}-\d{2}-")),
     )
 
     TheCitizen = Publisher(

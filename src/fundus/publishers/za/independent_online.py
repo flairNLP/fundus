@@ -17,6 +17,7 @@ from fundus.parser.utility import (
 
 class IndependentOnlineParser(ParserProxy):
     class V1(BaseParser):
+        VALID_UNTIL = datetime.date(2026, 11, 24)
         _paragraph_selector = XPath("//div[@class='article_content__Ag4R_']//div[@class='text_text__oJhZK']/p ")
 
         _topics_selector = XPath("//div[@class='tags_tags__zi1sf']/a")
@@ -57,4 +58,45 @@ class IndependentOnlineParser(ParserProxy):
                 image_selector=XPath("//div[contains(@class, 'image')]//img"),
                 caption_selector=XPath("./ancestor::div[@class='image_image-widget__LYZT4']//p"),
                 author_selector=re.compile(r"(?i)image:(?P<credits>.+)"),
+            )
+
+    class V1_1(V1):
+        # The platform moved to new (hashed) CSS module class names. Not all sites of the platform have been
+        # migrated yet, so the selectors cover both the previous and the new markup.
+        _paragraph_selector = XPath(
+            "//div[@class='article_content__Ag4R_']//div[@class='text_text__oJhZK']/p"
+            " | //div[contains(@class, 'widget-wrapper') and contains(@class, 'article')]"
+            "//div[contains(@class, 'text-module') and contains(@class, '__segment')]/p"
+            " | //div[contains(@class, 'widget-wrapper') and contains(@class, 'article')]"
+            "//div[contains(@class, 'text-module') and contains(@class, '__segment')]/*[self::ul or self::ol]/li"
+        )
+        _subheadline_selector = XPath(
+            "//div[contains(@class, 'widget-wrapper') and contains(@class, 'article')]"
+            "//div[contains(@class, 'text-module') and contains(@class, '__segment')]/*[self::h2 or self::h3]"
+        )
+
+        @attribute
+        def body(self) -> Optional[ArticleBody]:
+            return extract_article_body_with_selector(
+                self.precomputed.doc,
+                paragraph_selector=self._paragraph_selector,
+                subheadline_selector=self._subheadline_selector,
+            )
+
+        @attribute
+        def images(self) -> List[Image]:
+            return image_extraction(
+                doc=self.precomputed.doc,
+                paragraph_selector=self._paragraph_selector,
+                upper_boundary_selector=XPath("//h1"),
+                lower_boundary_selector=XPath(
+                    "//aside[@class='article_sidebar__qgf5d'] | //aside[contains(@class, '__sidebar')]"
+                ),
+                image_selector=XPath("//div[contains(@class, 'image')]//img"),
+                caption_selector=XPath(
+                    "./ancestor::div[@class='image_image-widget__LYZT4']//p"
+                    " | ./ancestor::div[contains(@class, '__widget')][1]"
+                    "//div[contains(@class, 'image-module') and contains(@class, '__text')]"
+                ),
+                author_selector=re.compile(r"(?i)(image|picture):(?P<credits>.+)"),
             )
