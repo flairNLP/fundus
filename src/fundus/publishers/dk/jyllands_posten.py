@@ -82,6 +82,9 @@ class JyllandsPostenParser(ParserProxy):
             "//article/h3 | "
             "//article/h2[contains(@class, 'container-text')]"
         )
+        # The site no longer provides `isAccessibleForFree` via LD; paywalled articles are truncated and
+        # followed by a paywall container instead.
+        _paywall_selector = XPath("//div[@data-paywall='true']")
 
         def _base_setup(self, html: str) -> None:
             super()._base_setup(html)
@@ -97,3 +100,7 @@ class JyllandsPostenParser(ParserProxy):
                 segment.attrib.pop("hidden", None)
                 segment.tail = template.tail
                 parent.replace(template, segment)
+
+        @attribute
+        def free_access(self) -> bool:
+            return not self._paywall_selector(self.precomputed.doc)
