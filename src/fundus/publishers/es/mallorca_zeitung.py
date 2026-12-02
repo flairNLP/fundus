@@ -16,6 +16,7 @@ from fundus.parser.utility import (
 
 class MallorcaZeitungParser(ParserProxy):
     class V1(BaseParser):
+        VALID_UNTIL = datetime.date(2026, 12, 1)
         _paragraph_selector = XPath("//div[@data-aida-text]//p[contains(@class,'ft-text')]")
         _subheadline_selector = XPath("//div[@data-aida-text]//h2[not(@itemprop)]")
         _summary_selector = XPath("//header//h2")
@@ -54,3 +55,16 @@ class MallorcaZeitungParser(ParserProxy):
                 caption_selector=XPath("./ancestor::figure//figcaption"),
                 author_selector=re.compile(r"[/|](?P<credits>.+)"),
             )
+
+    class V1_1(V1):
+        # Info boxes (ft-mol-boxInfo) hold contact details and links next to the article text
+        _paragraph_selector = XPath(
+            "//div[@data-aida-text]//p[contains(@class,'ft-text')]"
+            "[not(ancestor::div[contains(@class,'ft-mol-boxInfo')])] | "
+            "//div[@data-aida-text]//ul[contains(@class,'ft-list--primary')]/li"
+        )
+        _subheadline_selector = XPath(
+            "//div[@data-aida-text]//h2[not(@itemprop)][not(ancestor::div[contains(@class,'ft-mol-boxInfo')])]"
+        )
+        # The masthead now also uses h2 inside a <header>, restrict to the article's subtitle
+        _summary_selector = XPath("//header//h2[contains(@class,'ft-mol-subtitle')]")
