@@ -89,4 +89,5 @@ class TheNamibianParser(ParserProxy):
                     " | //div[contains(@class, 'entry-content')]//figure//img"
                 ),
                 upper_boundary_selector=XPath("//article[contains(@class, 'single56')]"),
+                author_selector=re.compile(r"(?i)photo:\s*(?P<credits>.+)$")
             )
