@@ -56,6 +56,7 @@ class TheNamibianParser(ParserProxy):
             )
 
     class V1_1(V1):
+        VALID_UNTIL = datetime(year=2026, month=11, day=24).date()
         _paragraph_selector = XPath("//div[contains(@class, 'entry-content')]/p[(text() or strong) and position()>1]")
         _summary_selector = XPath("//div[contains(@class, 'entry-content')]/p[(text() or strong) and position()=1] ")
 
@@ -75,4 +76,18 @@ class TheNamibianParser(ParserProxy):
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
                 upper_boundary_selector=XPath("//main"),
+            )
+
+    class V1_2(V1_1):
+        @attribute
+        def images(self) -> List[Image]:
+            return image_extraction(
+                doc=self.precomputed.doc,
+                paragraph_selector=self._paragraph_selector,
+                image_selector=XPath(
+                    "//figure[contains(@class, 'single_thumbnail56')]//img"
+                    " | //div[contains(@class, 'entry-content')]//figure//img"
+                ),
+                upper_boundary_selector=XPath("//article[contains(@class, 'single56')]"),
+                author_selector=re.compile(r"(?i)photo:\s*(?P<credits>.+)$")
             )
