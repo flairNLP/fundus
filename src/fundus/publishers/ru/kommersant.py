@@ -62,7 +62,7 @@ class KommersantParser(ParserProxy):
                 author_selector=re.compile(r"(?i)Фото:(?P<credits>.+)"),
             )
 
-    class V2(V1):
+    class V2(BaseParser):
         _summary_selector = XPath("//div[contains(@class, 'doc-preview')]//h2")
         _paragraph_selector = CSSSelector(
             "div.article_text_wrapper div.doc-text-block__paragraph, div.article_text_wrapper li.doc-list-block__item, "
@@ -84,6 +84,14 @@ class KommersantParser(ParserProxy):
                 summary_selector=self._summary_selector,
                 subheadline_selector=self._subheadline_selector,
             )
+
+        @attribute
+        def publishing_date(self) -> Optional[datetime]:
+            return generic_date_parsing(self.precomputed.ld.bf_search("datePublished"))
+
+        @attribute
+        def title(self) -> Optional[str]:
+            return self.precomputed.ld.bf_search("headline")
 
         @attribute
         def authors(self) -> List[str]:
