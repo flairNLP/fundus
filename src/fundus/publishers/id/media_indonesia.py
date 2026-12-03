@@ -21,6 +21,7 @@ from fundus.parser.utility import (
 
 class MediaIndonesiaParser(ParserProxy):
     class V1(BaseParser):
+        VALID_UNTIL = datetime.date(2026, 12, 1)
         _paragraph_selector = XPath("//div[@class='article']/p[(text() or span) and not(@class)]")
         _subheadline_selector = XPath(
             "//div[@class='article']/*[(self::p and (not(text() or @class) and strong)) or self::h2]"
@@ -64,3 +65,19 @@ class MediaIndonesiaParser(ParserProxy):
                 upper_boundary_selector=XPath("//h1"),
                 author_selector=re.compile(r"\((?P<credits>[^(]+)\)$"),
             )
+
+    class V1_1(V1):
+        # AI-generated articles end with a disclaimer: <p>PENAFIAN</p><p>Artikel ini diolah ...</p>
+        # Unclassed <div>s directly in the article are editorial boxes (tips, lineups, key points); ads
+        # are unclassed too, but contain scripts.
+        _paragraph_selector = XPath(
+            "//div[@class='article']/p[(text() or span) and not(@class)]"
+            "[not(normalize-space()='PENAFIAN' or preceding-sibling::p[normalize-space()='PENAFIAN'])] | "
+            "//div[@class='article']/*[self::ul or self::ol]/li | "
+            "//div[@class='article']/div[not(@class)]/*[self::ul or self::ol]/li | "
+            "//div[@class='article']/div[not(@class)][not(.//script or ul or ol or table) and normalize-space()]"
+        )
+        _subheadline_selector = XPath(
+            "//div[@class='article']/*[(self::p and (not(text() or @class) and strong)) or self::h2 or self::h3] | "
+            "//div[@class='article']/div[not(@class)][ul or ol]/strong"
+        )
