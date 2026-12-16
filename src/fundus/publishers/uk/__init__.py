@@ -90,6 +90,7 @@ class UK(metaclass=PublisherGroup):
             Sitemap("https://www.euronews.com/sitemap/articles.xml"),
             NewsMap("https://www.euronews.com/news.xml"),
         ],
+        url_filter=regex_filter("/video/"),
     )
 
     DailyStar = Publisher(
