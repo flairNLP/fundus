@@ -17,7 +17,7 @@ from fundus.parser.utility import (
 
 class IndependentOnlineParser(ParserProxy):
     class V1(BaseParser):
-        VALID_UNTIL = datetime.date(2026, 11, 24)
+        VALID_UNTIL = datetime.date(2026, 10, 1)
         _paragraph_selector = XPath("//div[@class='article_content__Ag4R_']//div[@class='text_text__oJhZK']/p ")
 
         _topics_selector = XPath("//div[@class='tags_tags__zi1sf']/a")
@@ -61,18 +61,21 @@ class IndependentOnlineParser(ParserProxy):
             )
 
     class V1_1(V1):
-        # The platform moved to new (hashed) CSS module class names. Not all sites of the platform have been
-        # migrated yet, so the selectors cover both the previous and the new markup.
         _paragraph_selector = XPath(
             "//div[@class='article_content__Ag4R_']//div[@class='text_text__oJhZK']/p"
+            " | //div[@class='article_content__Ag4R_']//div[@class='text_text__oJhZK']/*[self::ul or self::ol]/li"
             " | //div[contains(@class, 'widget-wrapper') and contains(@class, 'article')]"
-            "//div[contains(@class, 'text-module') and contains(@class, '__segment')]/p"
+            "//div[contains(@class, 'text-widget')]//div[contains(@class, '_segment')]/p"
             " | //div[contains(@class, 'widget-wrapper') and contains(@class, 'article')]"
-            "//div[contains(@class, 'text-module') and contains(@class, '__segment')]/*[self::ul or self::ol]/li"
+            "//div[contains(@class, 'text-widget')]//div[contains(@class, '_segment')]/*[self::ul or self::ol]/li"
         )
         _subheadline_selector = XPath(
-            "//div[contains(@class, 'widget-wrapper') and contains(@class, 'article')]"
-            "//div[contains(@class, 'text-module') and contains(@class, '__segment')]/*[self::h2 or self::h3]"
+            "//div[@class='article_content__Ag4R_']//div[@class='text_text__oJhZK']/*[self::h2 or self::h3]"
+            " | //div[contains(@class, 'widget-wrapper') and contains(@class, 'article')]"
+            "//div[contains(@class, 'text-widget')]//div[contains(@class, '_segment')]/*[self::h2 or self::h3]"
+        )
+        _topics_selector = XPath(
+            "//div[@class='tags_tags__zi1sf']/a | //*[contains(@class, '_chips')]//a[contains(@href, '/tags/')]"
         )
 
         @attribute
@@ -89,14 +92,11 @@ class IndependentOnlineParser(ParserProxy):
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
                 upper_boundary_selector=XPath("//h1"),
-                lower_boundary_selector=XPath(
-                    "//aside[@class='article_sidebar__qgf5d'] | //aside[contains(@class, '__sidebar')]"
-                ),
+                lower_boundary_selector=XPath("//aside[contains(@class, '_sidebar')]"),
                 image_selector=XPath("//div[contains(@class, 'image')]//img"),
                 caption_selector=XPath(
                     "./ancestor::div[@class='image_image-widget__LYZT4']//p"
-                    " | ./ancestor::div[contains(@class, '__widget')][1]"
-                    "//div[contains(@class, 'image-module') and contains(@class, '__text')]"
+                    " | ./ancestor::div[contains(@class, '_image')][1]/following-sibling::div[contains(@class, '_text')][span]"
                 ),
                 author_selector=re.compile(r"(?i)(image|picture):(?P<credits>.+)"),
             )

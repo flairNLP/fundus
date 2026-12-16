@@ -73,6 +73,7 @@ class ZA(metaclass=PublisherGroup):
         sources=[
             Sitemap("https://durbanlocal.co.za/sitemap/", sitemap_filter=inverse(regex_filter("/your-ethekwini/"))),
         ],
+        url_filter=inverse(regex_filter(r"/\d{4}-\d{2}-\d{2}-")),
     )
 
     Ilanga = Publisher(
