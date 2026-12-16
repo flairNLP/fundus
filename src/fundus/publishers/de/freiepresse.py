@@ -92,6 +92,11 @@ class FreiePresseParser(ParserProxy):
             )
 
     class V1_2(V1_1):
+        _paragraph_selector = XPath(
+            f"{CSSSelector('#artikel-content p:not(.bold)').path} | "
+            "//*[@id='artikel-content']/div[@class='article__shorttext']"
+        )
+
         @attribute
         def authors(self) -> List[str]:
             # authors are referenced by @id and resolved through the Person nodes of the ld+json graph
