@@ -67,7 +67,7 @@ class CorrectivParser(ParserProxy):
             )
 
     class V2(BaseParser):
-        VALID_UNTIL = datetime.date(2026, 11, 24)
+        VALID_UNTIL = datetime.date(2026, 10, 29)
         # credit labels CORRECTIV sets at the foot of an article
         _paragraph_bloat_sentence_beginnings = [
             "Text and research",
@@ -180,14 +180,25 @@ class CorrectivParser(ParserProxy):
             )
 
     class V2_1(V2):
+        _elementor_widget = "//div[contains(@class, 'elementor-widget')][not(ancestor::header or ancestor::footer)]"
         _cvui_paragraphs = (
             "//article//div[contains(@class, 'entry-content')]/div[contains(@class, 'wp-block-cvui-infobox')]//p"
             " | //article//div[contains(@class, 'entry-content')]/div[contains(@class, 'wp-block-cvui-interactive-list')]"
             "//div[contains(@class, 'wp-block-cvui-interactive-list-item')]/p"
+            " | //article//div[contains(@class, 'entry-content')]//div[contains(@class, 'cvui-scrollama-box')]"
+            "/p[string-length(normalize-space(.)) > 1]"
+            # standalone Elementor pages have no entry-content: text widgets and accordion contents
+            f" | {_elementor_widget}[@data-widget_type='text-editor.default']//*[self::p or self::li[not(.//p)]]"
+            f" | {_elementor_widget}[@data-widget_type='toggle.default']"
+            "//div[contains(@class, 'elementor-tab-content')]//*[self::p or self::li[not(.//p)]]"
         )
         _extra_subheadlines = (
             "//article//div[contains(@class, 'entry-content')]/div[contains(@class, 'wp-block-cvui-interactive-list')]"
             "//h3 | //article//div[contains(@class, 'entry-content')]/h4"
+            " | //article//div[contains(@class, 'entry-content')]/div[contains(@class, 'portrait-card')]//h2"
+            f" | {_elementor_widget}[@data-widget_type='heading.default']"
+            "//*[(self::h2 or self::h3) and normalize-space() != 'Credits']"
+            f" | {_elementor_widget}[@data-widget_type='toggle.default']//div[contains(@class, 'elementor-tab-title')]"
         )
 
         @attribute
@@ -200,6 +211,7 @@ class CorrectivParser(ParserProxy):
                     f"//article//header//figure/img"
                     f" | {self._entry_content}//figure[contains(@class, 'wp-block-image')"
                     f" and not(ancestor::div[contains(@class, 'sans-font')])]//img"
+                    f" | {self._elementor_widget}[@data-widget_type='image.default']//img"
                 ),
             )
 
