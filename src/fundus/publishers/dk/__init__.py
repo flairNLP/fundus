@@ -1,5 +1,5 @@
 from fundus.publishers.base_objects import Publisher, PublisherGroup
-from fundus.scraping.filter import inverse, regex_filter
+from fundus.scraping.filter import inverse, lor, regex_filter
 from fundus.scraping.url import Sitemap
 
 from .jyllands_posten import JyllandsPostenParser
@@ -18,5 +18,5 @@ class DK(metaclass=PublisherGroup):
                 reverse=True,
             ),
         ],
-        url_filter=inverse(regex_filter(r"/ECE")),
+        url_filter=lor(inverse(regex_filter(r"/ECE")), regex_filter(r"/nyhedsoverblik/")),
     )

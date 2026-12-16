@@ -10,6 +10,7 @@ from fundus.parser.utility import (
     extract_article_body_with_selector,
     generic_author_parsing,
     generic_date_parsing,
+    generic_topic_parsing,
     image_extraction,
 )
 
@@ -70,6 +71,13 @@ class JyllandsPostenParser(ParserProxy):
             )
 
     class V1_1(V1):
+        _paragraph_selector = XPath(
+            "//section/article/div[contains(@class, 'c-article-inline')]"
+            "/div[contains(@class, 'c-article-inline')]"
+            "/div[contains(@class, 'c-article-inline')]"
+            "/div/div/p | "
+            "//article/p[contains(@class, '-text') and text() and not(contains(@class, 'italic'))]"
+        )
         _summary_selector = XPath(
             "//article/header//p[contains(@class, 'font-serif-text')]"
             " | //article//aside//ul[contains(@class, 'bullet-list')]/li"
@@ -102,3 +110,15 @@ class JyllandsPostenParser(ParserProxy):
         @attribute
         def free_access(self) -> bool:
             return not self._paywall_selector(self.precomputed.doc)
+
+        @attribute
+        def topics(self) -> List[str]:
+            return generic_topic_parsing(self.precomputed.meta.get("article:tag"))
+
+        @attribute
+        def images(self) -> List[Image]:
+            return image_extraction(
+                doc=self.precomputed.doc,
+                paragraph_selector=self._paragraph_selector,
+                author_selector=re.compile(r"\s*(Foto|Arkivfoto|Illustration):\s*(?P<credits>.*)\.?"),
+            )
