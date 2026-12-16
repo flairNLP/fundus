@@ -19,7 +19,7 @@ from fundus.parser.utility import (
 
 class KommersantParser(ParserProxy):
     class V1(BaseParser):
-        VALID_UNTIL = date(2026, 11, 24)
+        VALID_UNTIL = date(2026, 10, 6)
         _summary_selector = XPath("//header/h2")
         _paragraph_selector = XPath(
             "//div[contains(@class, 'article_text_wrapper')]/p[not(contains(@class, 'document_authors') or (not(text()) and b))]"
@@ -63,7 +63,7 @@ class KommersantParser(ParserProxy):
             )
 
     class V2(BaseParser):
-        _summary_selector = XPath("//div[contains(@class, 'doc-preview')]//h2")
+        _summary_selector = XPath("//div[contains(@class, 'doc-preview')]//div[contains(@class, 'doc-subtitle')]")
         _paragraph_selector = CSSSelector(
             "div.article_text_wrapper div.doc-text-block__paragraph, div.article_text_wrapper li.doc-list-block__item, "
             "div.article_text_wrapper p.info-block__text"
