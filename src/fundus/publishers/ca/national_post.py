@@ -85,7 +85,7 @@ class NationalPostParser(ParserProxy):
             )
 
     class V1_1(PostMediaParser.V1):
-        VALID_UNTIL = datetime.date(2026, 10, 27)
+        VALID_UNTIL = datetime.date(2026, 10, 30)
 
         _bloat_topics = PostMediaParser.V1._bloat_topics | {"nationalpost.com"}
 

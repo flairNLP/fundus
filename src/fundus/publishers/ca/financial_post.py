@@ -9,7 +9,7 @@ from fundus.publishers.shared.postmedia import PostMediaParser
 
 class FinancialPostParser(ParserProxy):
     class V1(PostMediaParser.V1):
-        VALID_UNTIL = datetime.date(2026, 10, 27)
+        VALID_UNTIL = datetime.date(2026, 10, 30)
 
         _paragraph_selector = XPath(
             "//div[@class='story-v2-content-element-inline']/p[not(starts-with(text(), '—')) and (span[text()] or text())]"
@@ -34,6 +34,7 @@ class FinancialPostParser(ParserProxy):
         _bloat_topics = PostMediaParser.V2._bloat_topics | {
             "Financial Post",
             "financialpost.com",
+            "FP Comment",
             "Business Wire News Releases",
             "PMN Press Releases",
         }

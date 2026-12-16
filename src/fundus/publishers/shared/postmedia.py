@@ -14,6 +14,7 @@ from fundus.parser.utility import (
     generic_nodes_to_text,
     generic_topic_parsing,
     image_extraction,
+    normalize_whitespace,
 )
 
 _BLOAT_TOPICS = {
@@ -41,7 +42,18 @@ class PostMediaParser(ParserProxy):
         )
         _summary_selector = CSSSelector("article p.article-subtitle")
 
-        _bloat_topics = _BLOAT_TOPICS
+        _bloat_topics = {
+            "Curated",
+            "News",
+            "Newsroom daily",
+            "story",
+            "Canada",
+            "World",
+            "politics",
+            "Business",
+            "Travel",
+            "Entertainment",
+        }
         _topic_filter = re.compile(
             r"([0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}|NLP Entity Tokens|NLP Category|NP Comment|Category):?\s*"
         )
@@ -106,8 +118,10 @@ class PostMediaParser(ParserProxy):
         _author_selector = XPath("(//div[@class='author-meta__byline'])[1]//*[contains(@class, 'author-meta__author')]")
         _author_filter = re.compile(r"^(Advertisement|Special to .+)$")
 
-        _bloat_topics = _BLOAT_TOPICS
-        _topic_filter = re.compile(r"(Category):?\s*")
+        _bloat_topics = _BLOAT_TOPICS | {"Canada News", "Opinion", "Sponsored"}
+        _topic_filter = re.compile(r"^Category:\s*")
+        _paywall_marker_selector = XPath("//div[contains(@class, 'pmd-paywall-trimmed-marker')]")
+        _invisible_characters = re.compile(r"[\u200b-\u200d\u2060\ufeff]")
 
         @attribute
         def body(self) -> Optional[ArticleBody]:
@@ -116,6 +130,8 @@ class PostMediaParser(ParserProxy):
                 summary_selector=self._summary_selector,
                 subheadline_selector=self._subheadline_selector,
                 paragraph_selector=self._paragraph_selector,
+                # a paywall-trimmed page ends on the last visible paragraph, never on an italic author note
+                strip_trailing_em_paragraphs=not self._paywall_marker_selector(self.precomputed.doc),
             )
 
         @attribute
@@ -132,17 +148,20 @@ class PostMediaParser(ParserProxy):
 
         @attribute
         def title(self) -> Optional[str]:
-            return self.precomputed.ld.xpath_search("//Article/headline", scalar=True)
+            if title := self.precomputed.ld.xpath_search("//Article/headline", scalar=True):
+                return normalize_whitespace(self._invisible_characters.sub("", title)) or None
+            return None
 
         @attribute
         def topics(self) -> List[str]:
-            _combined_bloat_topics = re.compile(r"^\d+$|" + r"|".join(self._bloat_topics))
+            # drops post ids and bloat topics (publisher names, formats like "Category: Opinion"), matched as whole topics
+            bloat_filter = re.compile(r"^(\d+|" + "|".join(map(re.escape, self._bloat_topics)) + r")$", re.IGNORECASE)
             topics = generic_topic_parsing(
                 self.precomputed.ld.xpath_search("//Article/keywords|//NewsArticle/keywords"),
                 substitution_pattern=self._topic_filter,
-                result_filter=_combined_bloat_topics,
+                result_filter=bloat_filter,
             )
-            return list(set(t.title() for t in topics))
+            return list(dict.fromkeys(topic.title() for topic in topics))
 
         @attribute
         def images(self) -> List[Image]:
@@ -157,7 +176,8 @@ class PostMediaParser(ParserProxy):
                     re.compile(
                         r"(?:\s*\((?:(?i:photo)[^()]*|[^()a-z]+|[^()]*/[^()]*)\))*\s*\((?P<credits>[^()]+)\)\s*$"
                     ),
-                    re.compile(r"\s*(?i:photo(?:graph)? by:?)\s+(?P<credits>.+?)\s*$"),
+                    re.compile(r"\s*(?i:photo(?:graph)?s? by:?)\s+(?P<credits>.+?)\s*$"),
+                    re.compile(r"\s+(?P<credits>POSTMEDIA CONTENT WORKS)\s*$"),
                     re.compile(r"\s*(?P<credits>(?i:photo supplied|supplied(?: image| photo)?|handout))\.?\s*$"),
                 ],
             )
