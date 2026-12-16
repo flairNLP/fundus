@@ -5,11 +5,12 @@ from lxml.cssselect import CSSSelector
 from lxml.etree import XPath
 
 from fundus.parser import ArticleBody, BaseParser, ParserProxy, attribute
-from fundus.parser.data import Image
+from fundus.parser.data import Image, TextSequence
 from fundus.parser.utility import (
     extract_article_body_with_selector,
     generic_author_parsing,
     generic_date_parsing,
+    generic_nodes_to_text,
     generic_topic_parsing,
     image_extraction,
 )
@@ -84,12 +85,23 @@ class BusinessInsiderDEParser(ParserProxy):
             //div[@itemprop='articleBody']/p[contains(@class, 'ods-a-body-text')]
                 [not(starts-with(normalize-space(.), 'Disclaimer:'))]
             | //div[@itemprop='articleBody']/ul[not(self::{_link_list})]/li
+            | //div[@itemprop='articleBody']/ol/li/*[not(contains(@class, 'ods-m-numbered-list__number'))]
             | //div[@itemprop='articleBody']/details//p[contains(@class, 'ods-o-frame-in-text__paragraph')]
             | //div[@itemprop='articleBody']/div[contains(@class, 'ods-o-faq')]
                 //*[contains(@class, 'ods-m-faq-list-item__question-text')
                     or parent::div[contains(@class, 'ods-m-faq-list-item__answer')]]
             """
         )
+
+        @attribute
+        def body(self) -> Optional[ArticleBody]:
+            summary = generic_nodes_to_text(self._summary_selector(self.precomputed.doc), normalize=True)
+            body = extract_article_body_with_selector(
+                self.precomputed.doc,
+                subheadline_selector=self._subheadline_selector,
+                paragraph_selector=self._paragraph_selector,
+            )
+            return ArticleBody(summary=TextSequence(text for text in summary if text), sections=body.sections)
 
         @attribute
         def authors(self) -> List[str]:
