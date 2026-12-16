@@ -58,7 +58,7 @@ class ZwanzigMinutenParser(ParserProxy):
             )
 
     class V1_1(V1):
-        VALID_UNTIL = datetime.date(2026, 11, 24)
+        VALID_UNTIL = datetime.date(2026, 9, 16)
         _summary_selector = XPath("//div[@type='lead']/p | //div[@type='infobox'][1]//li")
         _paragraph_selector = XPath("//section//p[@type='textBlockArray']")
         _subheadline_selector = XPath("//section//h2[@data-testid='Crosshead']")
@@ -67,6 +67,7 @@ class ZwanzigMinutenParser(ParserProxy):
         _author_selector = XPath("./ancestor::figure//figcaption/span[@class='sc-b3c65b9d-3 eEeXhh']")
 
     class V1_2(V1_1):
+        _paragraph_selector = XPath("//section//p[@type='textBlockArray'] | //section//div[@type='list']//li")
         # caption and credit used generated (styled-components) class names that change with every build
         _caption_selector = XPath("./ancestor::figure//figcaption/span[1]")
         _author_selector = XPath("./ancestor::figure//figcaption/span[2]")
