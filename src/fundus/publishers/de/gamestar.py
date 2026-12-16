@@ -62,8 +62,12 @@ class GamestarParser(ParserProxy):
             "div.article-content > cite > p, "
             "div.article-content > div.spoiler > div.spoiler-content > p, "
             "div.article-content > ul, "
-            "div.article-content > ol"
+            "div.article-content > ol, "
+            "div.article > p:not([class]), "
+            "div.article > ul:not([class]), "
+            "div.article > ol:not([class])"
         )
+        _subheadline_selector = CSSSelector("div.article-content > h2, div.article > h2")
 
         @attribute
         def images(self) -> List[Image]:
@@ -71,8 +75,13 @@ class GamestarParser(ParserProxy):
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
                 upper_boundary_selector=CSSSelector("div.main.waypoint"),
-                image_selector=XPath("//picture/img[not(@class='author-image')]"),
-                caption_selector=XPath("./ancestor::p[@class='caption ']/span[@class='bu m-t-1']"),
+                image_selector=XPath(
+                    "//picture/img[not(contains(concat(' ', normalize-space(@class), ' '), ' author-image '))]"
+                ),
+                caption_selector=XPath(
+                    "./ancestor::p[contains(concat(' ', normalize-space(@class), ' '), ' caption ')]"
+                    "/span[contains(concat(' ', normalize-space(@class), ' '), ' bu ')]"
+                ),
                 lower_boundary_selector=XPath("//div[@id='comments']"),
                 author_selector=re.compile(r"(?i)\(?Bildquelle:\s*(?P<credits>[^)]*)\)?"),
                 relative_urls=True,
