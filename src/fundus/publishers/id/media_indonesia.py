@@ -76,3 +76,14 @@ class MediaIndonesiaParser(ParserProxy):
         _subheadline_selector = XPath(
             "//div[@class='article']/*[(self::p and (not(text() or @class) and strong)) or self::h2 or self::h3 or self::h4]"
         )
+
+        @attribute
+        def images(self) -> List[Image]:
+            return image_extraction(
+                doc=self.precomputed.doc,
+                paragraph_selector=self._paragraph_selector,
+                image_selector=XPath("//figure//img | //div[@class='article']/*[self::h5 or self::p]/img"),
+                upper_boundary_selector=XPath("//h1"),
+                caption_selector=XPath("./ancestor::figure//figcaption | ./parent::h5"),
+                author_selector=[re.compile(r"\((?P<credits>[^(]+)\)$"), re.compile(r"^(?P<credits>[^-]+?)\s*--")],
+            )
