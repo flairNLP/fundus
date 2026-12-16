@@ -1,15 +1,19 @@
 import datetime
+import json
+import re
 from typing import List, Optional
 
+import lxml.html
 from lxml.cssselect import CSSSelector
 from lxml.etree import XPath
 
-from fundus.parser import ArticleBody, BaseParser, ParserProxy, attribute
+from fundus.parser import ArticleBody, BaseParser, Image, ParserProxy, attribute
 from fundus.parser.utility import (
     extract_article_body_with_selector,
     generic_author_parsing,
     generic_date_parsing,
     generic_topic_parsing,
+    image_extraction,
 )
 
 
@@ -86,6 +90,30 @@ class CNBCParser(ParserProxy):
             f" | {_article_body}//div[contains(@class, 'FaqCard-styles-select-question')]//h3"
         )
         _key_points_selector: CSSSelector = CSSSelector("div.RenderKeyPoints-list li")
+        _image_data_pattern = re.compile(r'"tagName":"image","attributes":')
+
+        def _base_setup(self, html: str) -> None:
+            super()._base_setup(html)
+            # inline images are lazy-loaded: the HTML only has a placeholder with the image id,
+            # the URL is part of the page's embedded JSON state
+            decoder = json.JSONDecoder()
+            image_data = {}
+            for match in self._image_data_pattern.finditer(html):
+                try:
+                    attributes, _ = decoder.raw_decode(html, match.end())
+                except ValueError:
+                    continue
+                image_data[str(attributes.get("id"))] = attributes
+            for embed in self.precomputed.doc.xpath("//div[starts-with(@id, 'ArticleBody-InlineImage-')]"):
+                attributes = image_data.get(embed.get("id").rsplit("-", 1)[-1])
+                placeholders = embed.xpath(".//div[contains(@class, 'InlineImage-imagePlaceholder')]")
+                if not attributes or not attributes.get("url") or not placeholders:
+                    continue
+                image = lxml.html.Element("img", src=attributes["url"], alt=attributes.get("altText") or "")
+                if attributes.get("width") and attributes.get("height"):
+                    image.set("width", str(attributes["width"]))
+                    image.set("height", str(attributes["height"]))
+                placeholders[0].append(image)
 
         @attribute
         def body(self) -> Optional[ArticleBody]:
@@ -119,3 +147,21 @@ class CNBCParser(ParserProxy):
         def free_access(self) -> bool:
             # CNBC Investing Club and Pro articles are marked as not accessible for free
             return self.precomputed.ld.bf_search("isAccessibleForFree") is not False
+
+        @attribute
+        def images(self) -> List[Image]:
+            # live blogs have no body paragraphs to place images against
+            if not self._paragraph_selector(self.precomputed.doc):
+                return []
+            return image_extraction(
+                doc=self.precomputed.doc,
+                paragraph_selector=self._paragraph_selector,
+                upper_boundary_selector=XPath("//h1"),
+                image_selector=XPath("//div[starts-with(@id, 'ArticleBody-InlineImage-')]//img"),
+                caption_selector=XPath(
+                    "./ancestor::div[@class='InlineImage-wrapper']//div[@class='InlineImage-imageEmbedCaption']"
+                ),
+                author_selector=XPath(
+                    "./ancestor::div[@class='InlineImage-wrapper']//div[@class='InlineImage-imageEmbedCredit']"
+                ),
+            )

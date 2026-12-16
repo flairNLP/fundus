@@ -76,6 +76,29 @@
         }
       ]
     },
+    "images": [
+      {
+        "versions": [
+          {
+            "url": "https://image.cnbcfm.com/api/v1/image/108556666-17951972432026-11-20t175115z_1355872127_rc2troappj32_rtrmadp_0_usa-trump.jpeg?v=1795197271",
+            "query_width": null,
+            "size": {
+              "width": 3500,
+              "height": 2432
+            },
+            "type": "image/jpeg"
+          }
+        ],
+        "is_cover": true,
+        "description": "US President Donald Trump speaks during a press conference after returning from Asia, in the James S. Brady Press Briefing Room at the White House in Washington, DC, US, November 20, 2026. REUTERS/Evelyn Hockstein",
+        "caption": "US President Donald Trump speaks during a press conference after returning from Asia, in the James S. Brady Press Briefing Room at the White House in Washington, DC, US, Nov. 20, 2026.",
+        "authors": [
+          "Evelyn Hockstein",
+          "Reuters"
+        ],
+        "position": 542
+      }
+    ],
     "publishing_date": "2026-11-21 16:57:17+00:00",
     "title": "Trump says there could be a 'positive spin' from the latest FBI database hack",
     "topics": [
