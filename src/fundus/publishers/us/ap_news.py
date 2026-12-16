@@ -62,12 +62,21 @@ class APNewsParser(ParserProxy):
         # unfortunately we would need to render the site first before parsing images for this version
 
     class V1_1(V1):
-        _bloat_regex = r"^Related coverage →|——|___|[A-z ]{5,20}reported from[A-z ]{2,20}\.\s*$"
+        _bloat_regex = (
+            r"^(Related coverage →|——|___|IN OTHER NEWS|Enjoying Morning Wire online\?)"
+            r"|^(The )?Associated Press .{0,40}receives support"
+            r"|[A-Za-z ]{5,20}reported from[A-Za-z ]{2,20}\.\s*$"
+        )
+        _paragraph_filter = (
+            f"normalize-space() and not(preceding-sibling::*[1][normalize-space()='___'] "
+            f"or re:test(string(), '{_bloat_regex}'))"
+        )
 
         _author_selector = CSSSelector("div.Page-authors")
         _subheadline_selector = XPath("//div[contains(@class, 'RichTextStoryBody')] /h2[not(text()='___')]")
         _paragraph_selector = XPath(
-            f"//div[contains(@class, 'RichTextStoryBody')] /p[text() and not(preceding-sibling::*[1][text()='___'] or re:test(string(), '{_bloat_regex}'))]",
+            f"//div[contains(@class, 'RichTextStoryBody')] /p[{_paragraph_filter}] | "
+            f"//div[contains(@class, 'RichTextStoryBody')] /ul/li[{_paragraph_filter}]",
             namespaces={"re": "http://exslt.org/regular-expressions"},
         )
 
