@@ -61,22 +61,15 @@ class DiePresseParser(ParserProxy):
         _text_containers = (
             "(//div[@id='article-body'] | //div[@id='article-body']/div[contains(@class, 'premium-content')])"
         )
-        _fact_box = (
-            "//div[@id='article-body']//div[contains(@class, 'fm-box')]"
-            "[not(h2[contains(@class, 'fm-box__title') and normalize-space()='Hinweis'])]"
-        )
 
         _paragraph_selector = XPath(
             rf"{_text_containers}/p[normalize-space() and not(@class or re:test(string(.), '^\s*\(.+\)\s*$'))]"
-            f" | {_text_containers}/*[self::ul or self::ol]/li"
-            f" | {_fact_box}/p[normalize-space()]"
-            f" | {_fact_box}/*[self::ul or self::ol]/li",
+            f" | {_text_containers}/*[self::ul or self::ol]/li",
             namespaces={"re": "http://exslt.org/regular-expressions"},
         )
         _summary_selector = XPath("//p[@class='lead']")
-        _subheadline_selector = XPath(
-            f"//div[@id='article-body']//h2[not(@class)] | {_fact_box}/h2[contains(@class, 'fm-box__title')]"
-        )
+        _subheadline_selector = XPath("//div[@id='article-body']//h2[not(@class)]")
+        _lower_boundary_selector = XPath(f"{_text_containers}/figure//figcaption")
 
         @attribute
         def body(self) -> Optional[ArticleBody]:
@@ -108,6 +101,7 @@ class DiePresseParser(ParserProxy):
             return image_extraction(
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
+                lower_boundary_selector=self._lower_boundary_selector,
                 caption_selector=XPath("./ancestor::figure//figcaption//span[not(@class)]"),
                 author_selector=XPath("./ancestor::figure//figcaption//span[@class]"),
             )
