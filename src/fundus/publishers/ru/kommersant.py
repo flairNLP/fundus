@@ -2,7 +2,6 @@ import re
 from datetime import date, datetime
 from typing import List, Optional
 
-from lxml.cssselect import CSSSelector
 from lxml.etree import XPath
 
 from fundus.parser import ArticleBody, BaseParser, ParserProxy, attribute
@@ -64,9 +63,11 @@ class KommersantParser(ParserProxy):
 
     class V2(BaseParser):
         _summary_selector = XPath("//div[contains(@class, 'doc-preview')]//div[contains(@class, 'doc-subtitle')]")
-        _paragraph_selector = CSSSelector(
-            "div.article_text_wrapper div.doc-text-block__paragraph, div.article_text_wrapper li.doc-list-block__item, "
-            "div.article_text_wrapper p.info-block__text"
+        _paragraph_selector = XPath(
+            "//div[contains(@class, 'article_text_wrapper')]//div[@class='doc-text-block__paragraph']"
+            "[text()[normalize-space()] or not(a[b])]"
+            " | //div[contains(@class, 'article_text_wrapper')]//li[contains(@class, 'doc-list-block__item')]"
+            " | //div[contains(@class, 'article_text_wrapper')]//p[contains(@class, 'info-block__text')]"
         )
         _subheadline_selector = XPath(
             "//div[contains(@class, 'article_text_wrapper')]//*[self::h2 or self::h3 or self::h4]"
@@ -109,6 +110,7 @@ class KommersantParser(ParserProxy):
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
                 upper_boundary_selector=XPath("//h1[contains(@class, 'doc-title-block__title')]"),
+                lower_boundary_selector=XPath("(//div[contains(@class, 'article_text_wrapper')]//*)[last()]"),
                 image_selector=XPath(
                     "//div[contains(@class, 'article_text_wrapper')]"
                     "//figure[not(ancestor::div[contains(@class, 'related-block')])]//img"
