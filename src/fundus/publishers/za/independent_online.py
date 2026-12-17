@@ -65,7 +65,7 @@ class IndependentOnlineParser(ParserProxy):
             "//div[@class='article_content__Ag4R_']//div[@class='text_text__oJhZK']/p"
             " | //div[@class='article_content__Ag4R_']//div[@class='text_text__oJhZK']/*[self::ul or self::ol]/li"
             " | //div[contains(@class, 'widget-wrapper') and contains(@class, 'article')]"
-            "//div[contains(@class, 'text-widget')]//div[contains(@class, '_segment')]/p"
+            "//div[contains(@class, 'text-widget')]//div[contains(@class, '_segment')]/*[self::p or self::li]"
             " | //div[contains(@class, 'widget-wrapper') and contains(@class, 'article')]"
             "//div[contains(@class, 'text-widget')]//div[contains(@class, '_segment')]/*[self::ul or self::ol]/li"
         )
