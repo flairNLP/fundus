@@ -23,6 +23,7 @@ class ZwanzigMinutenParser(ParserProxy):
         _subheadline_selector = XPath("//section[@class='Article_body__60Liu']//h2[contains(@class, 'crosshead')]")
         _paragraph_selector = XPath("//div[@class='Article_elementTextblockarray__WNyan']/p")
 
+        _upper_boundary_selector = XPath("//article")
         _caption_selector = XPath("./ancestor::figure//figcaption/span[@class='sc-d47814d6-2 bDLFoO']/p")
         _author_selector = XPath("./ancestor::figure//figcaption/span[@class='sc-d47814d6-3 bmEwwn']")
 
@@ -52,7 +53,7 @@ class ZwanzigMinutenParser(ParserProxy):
             return image_extraction(
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
-                upper_boundary_selector=XPath("//article"),
+                upper_boundary_selector=self._upper_boundary_selector,
                 caption_selector=self._caption_selector,
                 author_selector=self._author_selector,
             )
@@ -67,7 +68,13 @@ class ZwanzigMinutenParser(ParserProxy):
         _author_selector = XPath("./ancestor::figure//figcaption/span[@class='sc-b3c65b9d-3 eEeXhh']")
 
     class V1_2(V1_1):
-        _paragraph_selector = XPath("//section//p[@type='textBlockArray'] | //section//div[@type='list']//li")
+        _paragraph_selector = XPath(
+            "//section//p[@type='textBlockArray'] "
+            "| //section//div[@type='list']//li "
+            "| //section/section[.//h2[@data-testid='Crosshead']]/p[not(ancestor::article) and normalize-space()] "
+            "| //section/section[.//h2[@data-testid='Crosshead']]/div[not(ancestor::article)]/ul/li"
+        )
+        _upper_boundary_selector = XPath("//article | //section/section[.//h2[@data-testid='Crosshead']]")
         # caption and credit used generated (styled-components) class names that change with every build
         _caption_selector = XPath("./ancestor::figure//figcaption/span[1]")
         _author_selector = XPath("./ancestor::figure//figcaption/span[2]")
@@ -78,8 +85,8 @@ class ZwanzigMinutenParser(ParserProxy):
         @staticmethod
         def _iter_next_data_images(node: Any) -> Iterator[Dict[str, Any]]:
             if isinstance(node, dict):
-                if node.get("type") == "image" and isinstance(image := node.get("image"), dict):
-                    yield image
+                if node.get("type") == "image" and isinstance(node.get("image"), dict):
+                    yield node
                 for value in node.values():
                     yield from ZwanzigMinutenParser.V1_2._iter_next_data_images(value)
             elif isinstance(node, list):
@@ -97,8 +104,9 @@ class ZwanzigMinutenParser(ParserProxy):
             except json.JSONDecodeError:
                 return
             srcsets: Dict[str, str] = {}
-            for image in self._iter_next_data_images(data):
-                caption = (image.get("caption") or {}).get("text")
+            for node in self._iter_next_data_images(data):
+                image = node["image"]
+                caption = (image.get("caption") or node.get("caption") or {}).get("text")
                 variants = [
                     f"{variant['src']} {variant['width']}w"
                     for variant in (image.get("variants") or {}).values()
