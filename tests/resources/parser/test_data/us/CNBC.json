@@ -102,12 +102,8 @@
     "publishing_date": "2026-11-21 16:57:17+00:00",
     "title": "Trump says there could be a 'positive spin' from the latest FBI database hack",
     "topics": [
-      "Breaking News: Economy",
       "Economy",
-      "Breaking news",
-      "Breaking News: Politics",
       "Politics",
-      "Breaking News: Technology",
       "Technology",
       "Cybersecurity",
       "Laws",
@@ -118,8 +114,7 @@
       "Court decisions",
       "Computer crime",
       "National security",
-      "Hacking",
-      "business news"
+      "Hacking"
     ]
   }
 }

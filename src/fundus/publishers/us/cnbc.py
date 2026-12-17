@@ -75,21 +75,36 @@ class CNBCParser(ParserProxy):
             f"({_article_body}/div[@class='group'] | "
             f"{_article_body}/div[@class='ArticleBody-meteredPaywallPreview']/div[@class='group'])"
         )
-        # CNBC Select closes every article with the same "Why trust CNBC Select?" statement
-        _not_trust_box = "[not(preceding-sibling::h2[1][starts-with(normalize-space(), 'Why trust CNBC Select')])]"
+        _closing_headline = (
+            "starts-with(normalize-space(), 'Why trust CNBC Select')"
+            " or starts-with(normalize-space(), 'QUESTIONS OR COMMENTS')"
+        )
+        _not_closing = f"[not(preceding-sibling::h2[1][{_closing_headline}])]"
+
+        _bold_paragraph = (
+            "p[strong and not(text() or .//a or starts-with(normalize-space(), 'This is breaking news')"
+            " or starts-with(normalize-space(), 'Some links may require a subscription'))]"
+        )
 
         _paragraph_selector = XPath(
-            f"{_groups}{_not_trust_box}/p[text()]"
-            f" | {_groups}{_not_trust_box}/*[self::ul or self::ol]/li"
+            f"{_groups}{_not_closing}/p[text()]"
+            f" | {_groups}{_not_closing}/{_bold_paragraph}"
+            f" | {_groups}/div[contains(@class, 'ArticleBody-blockquote')][p/strong]/p"
+            f" | {_groups}{_not_closing}/*[self::ul or self::ol]/li"
             f" | {_article_body}//div[contains(@class, 'FaqCard-styles-select-answer')]//p"
         )
         _subheadline_selector = XPath(
-            f"{_article_body}/h2[not(starts-with(normalize-space(), 'Why trust CNBC Select'))]"
-            f" | {_article_body}/div[@class='ArticleBody-meteredPaywallPreview']/h2"
+            f"{_article_body}/h2[not({_closing_headline})]"
+            f" | {_article_body}/div[@class='ArticleBody-meteredPaywallPreview']/h2[not({_closing_headline})]"
             f" | {_article_body}//div[@class='group']/h3[contains(@class, 'smallSubtitle')]"
             f" | {_article_body}//div[contains(@class, 'FaqCard-styles-select-question')]//h3"
         )
         _key_points_selector: CSSSelector = CSSSelector("div.RenderKeyPoints-list li")
+        _topic_bloat_pattern = re.compile(
+            r"^(breaking news(:.*)?|business news|suppress zephr|select_monetized|investingclubsample|regwall-pro"
+            r"|approved for apple)$",
+            flags=re.IGNORECASE,
+        )
         _image_data_pattern = re.compile(r'"tagName":"image","attributes":')
 
         def _base_setup(self, html: str) -> None:
@@ -137,7 +152,7 @@ class CNBCParser(ParserProxy):
 
         @attribute
         def topics(self) -> List[str]:
-            return generic_topic_parsing(self.precomputed.meta.get("keywords"))
+            return generic_topic_parsing(self.precomputed.meta.get("keywords"), result_filter=self._topic_bloat_pattern)
 
         @attribute(validate=False)
         def key_points(self) -> List[str]:
