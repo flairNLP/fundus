@@ -139,6 +139,7 @@ class AnadoluAjansiParser(ParserProxy):
             return image_extraction(
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
+                lower_boundary_selector=XPath("(//div[@dir])[last()]/following::*[1]"),
                 image_selector=XPath(
                     "//*[(self::div and @class='content-media-slider__media') or self::figure or self::p]/img"
                 ),
@@ -147,6 +148,7 @@ class AnadoluAjansiParser(ParserProxy):
                     "./ancestor::figure/figcaption"
                     " | ./ancestor::div[contains(@class, 'content-media-slider')]"
                     "//span[starts-with(normalize-space(), 'Fotoğraf')]"
+                    # closing sections that are not part of the article: the "Why trust CNBC Select?" statement of CNBC Select and
                 ),
                 author_selector=re.compile(r"(?i)Fotoğraf\s*:(?P<credits>.*)$"),
             )
