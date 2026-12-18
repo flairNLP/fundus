@@ -7,7 +7,7 @@ import lxml.html
 from lxml.cssselect import CSSSelector
 from lxml.etree import XPath
 
-from fundus.parser import ArticleBody, BaseParser, Image, ParserProxy, attribute
+from fundus.parser import ArticleBody, BaseParser, Image, ParserProxy, attribute, function
 from fundus.parser.utility import (
     extract_article_body_with_selector,
     generic_author_parsing,
@@ -107,10 +107,9 @@ class CNBCParser(ParserProxy):
         )
         _image_data_pattern = re.compile(r'"tagName":"image","attributes":')
 
-        def _base_setup(self, html: str) -> None:
-            super()._base_setup(html)
-            # inline images are lazy-loaded: the HTML only has a placeholder with the image id,
-            # the URL is part of the page's embedded JSON state
+        @function(priority=0)
+        def _insert_inline_images(self) -> None:
+            html = self.precomputed.html
             decoder = json.JSONDecoder()
             image_data = {}
             for match in self._image_data_pattern.finditer(html):
