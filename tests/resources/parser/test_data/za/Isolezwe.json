@@ -84,5 +84,102 @@
       "homeless",
       "amaphara"
     ]
+  },
+  "V1_1": {
+    "authors": [
+      "Nonkululeko Nhlapo"
+    ],
+    "body": {
+      "summary": [],
+      "sections": [
+        {
+          "headline": [],
+          "paragraphs": [
+            "UNdunankulu waKwaZulu-Natal, uThamsanqa Ntuli, ngoLwesithathu, wethule umkhankaso wesifundazwe wezinsuku eziwu-16 zokulwa nodlame olungokobulili kanye nokubulawa kwabesifazane.",
+            "Lo mkhankaso uhanjiswe esidlekeni sodlame nobugebengu esifundazweni, e-Under the Moon Tavern eNanda.",
+            "Yize emasontweni adlule, ibamba likaNgqongqoshe wamaPhoyisa, uSolazwi Feroz Cachalia, ukhiphe izibalo zobugebengu zekota yesibili KwaZulu-Natal, okuyizibalo zesikhathi esisukela ngoJulayi kuya kuSepthemba 2026 – kukhombisa ukwehla okuncane kwezinye izindawo, ubugebengu obunodlame namacala ezocansi kuyaqhubeka nokungalawuleki.",
+            "Ngokombiko, kubikwe amacala obugebengu angu-26 713 – okuyisibalo esiphansi uma siqhathaniswa no-27 174 ngesikhathi esifanayo ngonyaka odlule. Kubikwa nokuthi amacala okubulala ehle ngo-8.3% (kusuka ku-1 189 kuya ku-1 090), ukudunwa kwezimoto kwehle ngo-21.2%, kanti amacala ahlobene nempahla eyebiwe ehle ngo-8.5%.",
+            "Naphezu kwalokhu kuthuthuka okuncane, i-KZN isalokhu iyisizinda esikhulu kunazo zonke ezweni sobugebengu obunodlame obuhlobene nezocansi, njengoba ibhalise inani eliphezulu kakhulu ezweni lamacala ezocansi abikiwe – okuyisibalo esikhuphuke ngo-3.2% (sifinyelela ku-2 511) sisuka ku-2 433 ngesikhathi sekota yesibili ngonyaka odlule.",
+            "Okukhathaza kakhulu yindawo yaseNanda, ebekwe endaweni yokuqala ezweni ngamacala obugebengu obunodlame obuhlobene nezocansi. Ngokombiko, amacala ezocansi enyuke ngo-17.1%, amacala okudlwengula enyuke ngo-28.4% kanti amacala okuzama ukubulala enyuke ngo-32.9%."
+          ]
+        }
+      ]
+    },
+    "images": [
+      {
+        "versions": [
+          {
+            "url": "https://iol-prod.appspot.com/image/359662f6fbdef501c28d8f631c79b59a02e37425=w700",
+            "query_width": null,
+            "size": null,
+            "type": null
+          }
+        ],
+        "is_cover": true,
+        "description": "UNDUNANKULU waKwaZulu-Natal, uThami Ntuli, wethule umkhankaso waminyaka yonke olwa nokuhlukunyezwa kwabesifazane nezingane",
+        "caption": "UNDUNANKULU waKwaZulu-Natal, uThami Ntuli, wethule umkhankaso waminyaka yonke olwa nokuhlukunyezwa kwabesifazane nezingane",
+        "authors": [
+          "Simphiwe Ngubane"
+        ],
+        "position": 197
+      },
+      {
+        "versions": [
+          {
+            "url": "https://iol-prod.appspot.com/image/ec0616f98526102c2db4e856c57da3c1f5c54fd0=w700",
+            "query_width": null,
+            "size": null,
+            "type": null
+          }
+        ],
+        "is_cover": false,
+        "description": "BEZIQINISIWE ezokuphepha uNdunankulu uThami Ntuli ethula umkhankaso wezinsuku ezingu-16 wokulwa ne-GBV",
+        "caption": "BEZIQINISIWE ezokuphepha uNdunankulu uThami Ntuli ethula umkhankaso wezinsuku ezingu-16 wokulwa ne-GBV",
+        "authors": [
+          "Simphiwe Ngubane"
+        ],
+        "position": 218
+      },
+      {
+        "versions": [
+          {
+            "url": "https://iol-prod.appspot.com/image/2513338b73f63ceb23dfd1d6459a68059a84b65d=w700",
+            "query_width": null,
+            "size": null,
+            "type": null
+          }
+        ],
+        "is_cover": false,
+        "description": "BEKUGCWELE mfi endaweni yobumnandi i-Under the moon, eMtshebheni",
+        "caption": "BEKUGCWELE mfi endaweni yobumnandi i-Under the moon, eMtshebheni",
+        "authors": [
+          "Simphiwe Ngubane"
+        ],
+        "position": 230
+      },
+      {
+        "versions": [
+          {
+            "url": "https://iol-prod.appspot.com/image/8a72201c058e3e7069dd08f1d8590b4b6b9b9460=w700",
+            "query_width": null,
+            "size": null,
+            "type": null
+          }
+        ],
+        "is_cover": false,
+        "description": "BAPHUME ngobuningi babo abantu eNanda, bezolalela inkulumo kaNdunankulu evula umkhankaso olwa ne-GBV",
+        "caption": "BAPHUME ngobuningi babo abantu eNanda, bezolalela inkulumo kaNdunankulu evula umkhankaso olwa ne-GBV",
+        "authors": [
+          "Simphiwe Ngubane"
+        ],
+        "position": 242
+      }
+    ],
+    "publishing_date": "2026-11-25 16:32:00+00:00",
+    "title": "#KONAKELEPHI?                                                                 Wethulwe ethaveni yaseNanda umkh",
+    "topics": [
+      "gbv",
+      "konakelephi"
+    ]
   }
 }
