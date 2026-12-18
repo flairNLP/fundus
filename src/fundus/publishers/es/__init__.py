@@ -88,6 +88,7 @@ class ES(metaclass=PublisherGroup):
             NewsMap("https://www.mallorcazeitung.es/sitemap_google_news_8d82b.xml", languages={"de"}),
             RSSFeed("https://www.mallorcazeitung.es/rss/section/28000", languages={"de"}),
         ],
+        impersonate="chrome",
     )
     ElDiario = Publisher(
         name="elDiario.es",
