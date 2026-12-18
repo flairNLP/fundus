@@ -139,6 +139,7 @@ def extract_article_body_with_selector(
     summary_selector: Optional[XPath] = None,
     subheadline_selector: Optional[XPath] = None,
     tag_filter: Optional[XPath] = None,
+    strip_trailing_em_paragraphs: bool = True,
 ) -> ArticleBody:
     # depth first index for each element in tree
     df_idx_by_ref = {element: i for i, element in enumerate(doc.iter())}
@@ -163,7 +164,7 @@ def extract_article_body_with_selector(
 
         return not has_normalized_text() and has_em_child()
 
-    while paragraph_nodes and _cond(paragraph_nodes[-1].node):
+    while strip_trailing_em_paragraphs and paragraph_nodes and _cond(paragraph_nodes[-1].node):
         paragraph_nodes.pop()
 
     nodes = sorted(summary_nodes + subhead_nodes + paragraph_nodes)
