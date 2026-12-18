@@ -21,6 +21,7 @@ from fundus.parser.utility import (
 
 class MediaIndonesiaParser(ParserProxy):
     class V1(BaseParser):
+        VALID_UNTIL = datetime.date(2026, 9, 17)
         _paragraph_selector = XPath("//div[@class='article']/p[(text() or span) and not(@class)]")
         _subheadline_selector = XPath(
             "//div[@class='article']/*[(self::p and (not(text() or @class) and strong)) or self::h2]"
@@ -63,4 +64,26 @@ class MediaIndonesiaParser(ParserProxy):
                 paragraph_selector=self._paragraph_selector,
                 upper_boundary_selector=XPath("//h1"),
                 author_selector=re.compile(r"\((?P<credits>[^(]+)\)$"),
+            )
+
+    class V1_1(V1):
+        # AI-generated articles end with a disclaimer: <p>PENAFIAN</p><p>Artikel ini diolah ...</p>
+        _paragraph_selector = XPath(
+            "//div[@class='article']/p[(text() or span) and not(@class)]"
+            "[not(normalize-space()='PENAFIAN' or preceding-sibling::p[normalize-space()='PENAFIAN'])] | "
+            "//div[@class='article']/*[self::ul or self::ol]/li"
+        )
+        _subheadline_selector = XPath(
+            "//div[@class='article']/*[(self::p and (not(text() or @class) and strong)) or self::h2 or self::h3 or self::h4]"
+        )
+
+        @attribute
+        def images(self) -> List[Image]:
+            return image_extraction(
+                doc=self.precomputed.doc,
+                paragraph_selector=self._paragraph_selector,
+                image_selector=XPath("//figure//img | //div[@class='article']/*[self::h5 or self::p]/img"),
+                upper_boundary_selector=XPath("//h1"),
+                caption_selector=XPath("./ancestor::figure//figcaption | ./parent::h5"),
+                author_selector=[re.compile(r"\((?P<credits>[^(]+)\)$"), re.compile(r"^(?P<credits>[^-]+?)\s*--")],
             )
