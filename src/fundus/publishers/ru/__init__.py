@@ -12,7 +12,7 @@ class RU(metaclass=PublisherGroup):
         domain="https://www.kommersant.ru/",
         parser=KommersantParser,
         sources=[
-            RSSFeed("https://www.kommersant.ru/RSS/news.xml"),
+            RSSFeed("https://www.kommersant.ru/rss/news.xml"),
             Sitemap(
                 "https://www.kommersant.ru/sitemaps/all_docs_sitemap.xml",
                 reverse=True,
