@@ -4287,8 +4287,8 @@
         <div>Durban Local</div>
       </td>
       <td>
-        <a href="https://www.durbanlocal.co.za/">
-          <span>www.durbanlocal.co.za</span>
+        <a href="https://durbanlocal.co.za/">
+          <span>durbanlocal.co.za</span>
         </a>
       </td>
       <td>
@@ -4346,8 +4346,8 @@
         <div>Isolezwe</div>
       </td>
       <td>
-        <a href="https://www.isolezwe.co.za/">
-          <span>www.isolezwe.co.za</span>
+        <a href="https://isolezwe.co.za/">
+          <span>isolezwe.co.za</span>
         </a>
       </td>
       <td>

@@ -68,10 +68,13 @@ class ZA(metaclass=PublisherGroup):
 
     DurbanLocal = Publisher(
         name="Durban Local",
-        domain="https://www.durbanlocal.co.za/",
+        domain="https://durbanlocal.co.za/",
         parser=IndependentOnlineParser,
         sources=[
-            Sitemap("https://durbanlocal.co.za/sitemap/", sitemap_filter=inverse(regex_filter("/your-ethekwini/"))),
+            Sitemap(
+                "https://durbanlocal.co.za/sitemap.xml",
+                sitemap_filter=inverse(regex_filter(r"/sitemap/archive/")),
+            ),
         ],
         url_filter=inverse(regex_filter(r"/\d{4}-\d{2}-\d{2}-")),
     )
@@ -91,13 +94,17 @@ class ZA(metaclass=PublisherGroup):
 
     Isolezwe = Publisher(
         name="Isolezwe",
-        domain="https://www.isolezwe.co.za/",
+        domain="https://isolezwe.co.za/",
         parser=IndependentOnlineParser,
         sources=[
             Sitemap(
                 "https://isolezwe.co.za/sitemap/", sitemap_filter=inverse(regex_filter("/isolezwe/")), languages={"zu"}
             ),
         ],
+        url_filter=inverse(
+            regex_filter(r"/\d{4}-\d{2}-\d{2}-|-\d{6,}/?$|-[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/?$")
+        ),
+        deprecated_domains=["https://www.isolezwe.co.za/"],
     )
 
     IsolezweLesiXhosa = Publisher(
@@ -112,7 +119,9 @@ class ZA(metaclass=PublisherGroup):
                 languages={"xh"},
             ),
         ],
-        url_filter=inverse(regex_filter(r"/\d{4}-\d{2}-\d{2}-|-\d{6,}/?$")),
+        url_filter=inverse(
+            regex_filter(r"/\d{4}-\d{2}-\d{2}-|-\d{6,}/?$|-[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/?$")
+        ),
         deprecated_domains=["https://www.isolezwelesixhosa.co.za/"],
     )
 
