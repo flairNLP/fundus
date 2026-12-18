@@ -4365,8 +4365,8 @@
         <div>Isolezwe LesiXhosa</div>
       </td>
       <td>
-        <a href="https://www.isolezwelesixhosa.co.za/">
-          <span>www.isolezwelesixhosa.co.za</span>
+        <a href="https://isolezwelesixhosa.co.za/">
+          <span>isolezwelesixhosa.co.za</span>
         </a>
       </td>
       <td>

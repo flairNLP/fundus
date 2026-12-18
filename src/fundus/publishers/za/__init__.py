@@ -102,13 +102,18 @@ class ZA(metaclass=PublisherGroup):
 
     IsolezweLesiXhosa = Publisher(
         name="Isolezwe LesiXhosa",
-        domain="https://www.isolezwelesixhosa.co.za/",
+        domain="https://isolezwelesixhosa.co.za/",
         parser=IndependentOnlineParser,
         sources=[
-            Sitemap("https://isolezwelesixhosa.co.za/sitemap/", languages={"xh"}),
+            NewsMap("https://isolezwelesixhosa.co.za/sitemap-news.xml", languages={"xh"}),
+            Sitemap(
+                "https://isolezwelesixhosa.co.za/sitemap.xml",
+                sitemap_filter=inverse(regex_filter(r"/sitemap/archive/")),
+                languages={"xh"},
+            ),
         ],
-        # the sitemap also lists section and static pages; articles carry a date in their slug
-        url_filter=inverse(regex_filter(r"/\d{4}-\d{2}-\d{2}-")),
+        url_filter=inverse(regex_filter(r"/\d{4}-\d{2}-\d{2}-|-\d{6,}/?$")),
+        deprecated_domains=["https://www.isolezwelesixhosa.co.za/"],
     )
 
     TheCitizen = Publisher(
