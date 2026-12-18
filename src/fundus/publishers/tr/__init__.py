@@ -41,4 +41,5 @@ class TR(metaclass=PublisherGroup):
         sources=[
             RSSFeed("https://www.aa.com.tr/tr/rss/default?cat=guncel"),
         ],
+        url_filter=regex_filter(r"/60-saniyede-"),
     )

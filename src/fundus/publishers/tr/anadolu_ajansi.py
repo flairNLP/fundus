@@ -83,6 +83,7 @@ class AnadoluAjansiParser(ParserProxy):
             )
 
     class V2(BaseParser):
+        VALID_UNTIL = datetime.date(2026, 7, 17)
         _paragraph_selector = XPath("//div[@dir]/p")
         _subheadline_selector = XPath("//div[@dir]/h2")
         _summary_selector = XPath("//span[contains(@class, 'text-descriptionColor')]")
@@ -121,5 +122,33 @@ class AnadoluAjansiParser(ParserProxy):
                     "//*[(self::div and @class='content-media-slider__media') or self::figure or self::p]/img"
                 ),
                 caption_selector=XPath("./ancestor::figure/figcaption"),
+                author_selector=re.compile(r"(?i)Fotoğraf\s*:(?P<credits>.*)$"),
+            )
+
+    class V2_1(V2):
+        # 'text-descriptionColor' is now also used by category labels of teasers below the article
+        _summary_selector = XPath("//span[contains(@class, 'category-detail-description')]")
+
+        # keywords are no longer provided by the site
+        @attribute(deprecated=datetime.date(2026, 7, 18))
+        def topics(self) -> List[str]:
+            return generic_topic_parsing(self.precomputed.ld.xpath_search("//NewsArticle/keywords"))
+
+        @attribute
+        def images(self) -> List[Image]:
+            return image_extraction(
+                doc=self.precomputed.doc,
+                paragraph_selector=self._paragraph_selector,
+                lower_boundary_selector=XPath("(//div[@dir])[last()]/following::*[1]"),
+                image_selector=XPath(
+                    "//*[(self::div and @class='content-media-slider__media') or self::figure or self::p]/img"
+                ),
+                # the cover photo's credit ("Fotoğraf: ... / AA") sits next to the slider, not in a figcaption
+                caption_selector=XPath(
+                    "./ancestor::figure/figcaption"
+                    " | ./ancestor::div[contains(@class, 'content-media-slider')]"
+                    "//span[starts-with(normalize-space(), 'Fotoğraf')]"
+                    # closing sections that are not part of the article: the "Why trust CNBC Select?" statement of CNBC Select and
+                ),
                 author_selector=re.compile(r"(?i)Fotoğraf\s*:(?P<credits>.*)$"),
             )

@@ -204,5 +204,55 @@
     "topics": [
       "vekalet, kurban vekaleti, kurban kesimi, Kurban Bayramı"
     ]
+  },
+  "V2_1": {
+    "authors": [
+      "Ogün Duru"
+    ],
+    "body": {
+      "summary": [
+        "Dışişleri Bakanlığı, Yemen'deki İran destekli Husilerin Suudi Arabistan'ın başkenti Riyad'daki Finans Merkezi'ne düzenlediği saldırıyı en güçlü şekilde kınadı."
+      ],
+      "sections": [
+        {
+          "headline": [],
+          "paragraphs": [
+            "Bakanlık, Husilerin Suudi Arabistan'ı hedef alan saldırısına ilişkin yazılı açıklama yaptı.",
+            "Açıklamada, \"Husiler tarafından dün Suudi Arabistan'ın başkenti Riyad'da bulunan Kral Abdullah Finans Merkezi'ne gerçekleştirilen saldırıyı en güçlü şekilde kınıyor, yaralılara acil şifalar diliyoruz.\" ifadesi kullanıldı.",
+            "Sivil tesisleri hedef alan, bölgesel barış ve güvenliği tehdit eden bu eylemlerin derhal sona erdirilmesi yönündeki çağrının yinelendiği belirtilen açıklamada, \"Husilerin devam eden saldırıları karşısında Suudi Arabistan ile tam dayanışma içinde olduğumuzu vurguluyor, ülkenin egemenliğine ve toprak bütünlüğüne yönelik desteğimizi teyit ediyoruz.\" denildi."
+          ]
+        },
+        {
+          "headline": [
+            "Suudi Arabistan'a yönelik saldırılar"
+          ],
+          "paragraphs": [
+            "Yemen'de İran destekli Husilerin Eylül 2014'te başkent Sana ile bazı bölgelerin kontrolünü ele geçirmesinin ardından ülkedeki kriz derinleşmişti.",
+            "Bu gelişmeler üzerine Suudi Arabistan öncülüğündeki Arap Koalisyonu, Mart 2015'ten itibaren uluslararası alanda tanınan Yemen hükümetine destek vermeye başlamıştı.",
+            "Nisan 2022'de yürürlüğe giren ateşkesle görece sakin bir dönemin yaşandığı ülkede, temmuz ayından bu yana yeniden tırmanan çatışmalar sahadaki kontrol haritasını değiştirdi.",
+            "Yemen'de hükümet kontrolündeki bölgelere yönelik saldırılarını artıran İran destekli Husiler, Suudi Arabistan'ı da balistik füze ve İHA'larla hedef alıyor."
+          ]
+        }
+      ]
+    },
+    "images": [
+      {
+        "versions": [
+          {
+            "url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/11/25/thumbs_b_c_2965aacf91e0e07d9213d0acb4068986.jpg",
+            "query_width": null,
+            "size": null,
+            "type": "image/jpeg"
+          }
+        ],
+        "is_cover": true,
+        "description": "Content media",
+        "caption": null,
+        "authors": [],
+        "position": 810
+      }
+    ],
+    "publishing_date": "2026-11-25 18:58:00.670000",
+    "title": "Dışişleri Bakanlığı, Husilerin Riyad'daki Finans Merkezi'ne düzenlediği saldırıyı kınadı"
   }
 }
