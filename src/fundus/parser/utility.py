@@ -72,7 +72,7 @@ def normalize_whitespace(text: str) -> str:
 class Node:
     position: int
     node: lxml.html.HtmlElement = field(compare=False)
-    _break_selector: ClassVar[XPath] = XPath("*//br")
+    _break_selector: ClassVar[XPath] = XPath(".//br")
 
     # one could replace this recursion with XPath using an expression like this:
     # //*[not(self::script) and text()]/text(), but for whatever reason, that's actually 50-150% slower
