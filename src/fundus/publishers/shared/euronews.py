@@ -73,6 +73,10 @@ class EuronewsParser(ParserProxy):
 
     class V1_1(V1):
         _summary_selector = CSSSelector("h2.c-article-summary")
+        _subheadline_selector = CSSSelector("div.c-article-content > h2, div.c-article-content > h3")
+        _paragraph_selector = CSSSelector(
+            "div.c-article-content > p, div.c-article-content > ul > li, div.c-article-content > ol > li"
+        )
 
         @attribute
         def authors(self) -> List[str]:

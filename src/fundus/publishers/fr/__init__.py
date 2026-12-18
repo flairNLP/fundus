@@ -1,4 +1,5 @@
 from fundus.publishers.base_objects import Publisher, PublisherGroup
+from fundus.scraping.filter import regex_filter
 from fundus.scraping.url import NewsMap, RSSFeed, Sitemap
 
 from ..shared import EuronewsParser
@@ -26,9 +27,10 @@ class FR(metaclass=PublisherGroup):
         domain="https://fr.euronews.com/",
         parser=EuronewsParser,
         sources=[
-            Sitemap("https://fr.euronews.com/sitemaps/fr/articles.xml"),
-            NewsMap("https://fr.euronews.com/sitemaps/fr/latest-news.xml"),
+            Sitemap("https://fr.euronews.com/sitemap/articles.xml"),
+            NewsMap("https://fr.euronews.com/news.xml"),
         ],
+        url_filter=regex_filter("/video/"),
     )
 
     LeFigaro = Publisher(
