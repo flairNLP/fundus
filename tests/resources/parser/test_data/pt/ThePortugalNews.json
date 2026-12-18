@@ -132,5 +132,111 @@
     ],
     "publishing_date": "2025-01-31 20:02:00+00:00",
     "title": "Portugal emerges as a French Alps real estate investment"
+  },
+  "V2": {
+    "authors": [
+      "Tereza Pedro"
+    ],
+    "body": {
+      "summary": [
+        "Tesla owners in Portugal are a step closer to being able to use the company’s advanced assisted-driving technology following a decision by the European Commission."
+      ],
+      "sections": [
+        {
+          "headline": [],
+          "paragraphs": [
+            "Drivers across the European Union could soon find themselves doing considerably less steering, braking and accelerating behind the wheel of their Tesla.",
+            "On 15 December, European Union member states backed the wider introduction of Tesla’s advanced driver assistance system, opening the way for the technology to become available across all 27 member states, including Portugal.",
+            "According to Reuters, the decision represents an important development for the American electric vehicle manufacturer, which has been seeking approval to expand the technology throughout Europe.",
+            "The Dutch vehicle authority, RDW, subsequently confirmed that the European Commission had authorised the system for use throughout the European Union from 15 December.",
+            "Previously known as Full Self-Driving Supervised, the technology is now referred to as Tesla Assisted Driving (TAD)."
+          ]
+        },
+        {
+          "headline": [
+            "Can the car drive itself?"
+          ],
+          "paragraphs": [
+            "Despite its previous name, the technology does not allow drivers to completely hand over responsibility for their journey to the vehicle.",
+            "The system can perform several driving functions, including steering, accelerating and braking, while the person behind the wheel remains responsible for the vehicle at all times.",
+            "Drivers must remain alert and focused on the road and be ready to take control at a moment's notice if required.",
+            "The vehicle is also equipped with sensors that monitor whether the driver is paying sufficient attention.",
+            "Should the system detect a lack of concentration, it will issue warnings. Repeated failure to respond appropriately may result in the assisted-driving function becoming temporarily unavailable."
+          ]
+        },
+        {
+          "headline": [
+            "Already available in several European countries"
+          ],
+          "paragraphs": [
+            "The Netherlands was the first EU country to go live with the system on 10 April 2026, after more than 18 months of testing by the Dutch vehicle authority.",
+            "The assessments were carried out on both public roads and on dedicated test tracks, looking at how the tech helps the driver and how it behaves in various scenarios.",
+            "Over the following months, ten other EU member states accepted the Dutch approval, allowing the technology to be introduced within their own territories.",
+            "The latest European decision extends that authorisation to the remaining member states."
+          ]
+        },
+        {
+          "headline": [
+            "When will it arrive in Portugal?"
+          ],
+          "paragraphs": [
+            "Tesla announced that its software was ready for deployment once the European Commission published the approval.",
+            "However, a specific date for its introduction in Portugal has yet to be confirmed.",
+            "According to Reuters, Tesla is hoping that the wider availability of the technology will attract new customers while encouraging existing owners to upgrade their vehicles and subscribe to the assisted-driving service, which costs €99 per month in markets where it is offered."
+          ]
+        }
+      ]
+    },
+    "images": [
+      {
+        "versions": [
+          {
+            "url": "https://d1mnxluw9mpf9w.cloudfront.net/media/1797436184/16x9/1200.jpg?format=webp&width=490&height=275",
+            "query_width": "min-width:992",
+            "size": {
+              "width": 490,
+              "height": 275
+            },
+            "type": "image/jpeg"
+          },
+          {
+            "url": "https://d1mnxluw9mpf9w.cloudfront.net/media/1797436184/4x3/1200.jpg?format=webp&width=520&height=390",
+            "query_width": null,
+            "size": {
+              "width": 520,
+              "height": 390
+            },
+            "type": "image/jpeg"
+          },
+          {
+            "url": "https://d1mnxluw9mpf9w.cloudfront.net/media/1797436184/16x9/1200.jpg?format=webp&width=667&height=375",
+            "query_width": "min-width:1200",
+            "size": {
+              "width": 667,
+              "height": 375
+            },
+            "type": "image/jpeg"
+          },
+          {
+            "url": "https://d1mnxluw9mpf9w.cloudfront.net/media/1797436184/16x9/1200.jpg?format=webp&width=780&height=438",
+            "query_width": "min-width:1400",
+            "size": {
+              "width": 780,
+              "height": 438
+            },
+            "type": "image/jpeg"
+          }
+        ],
+        "is_cover": true,
+        "description": null,
+        "caption": null,
+        "authors": [
+          "Charlie Deets"
+        ],
+        "position": 481
+      }
+    ],
+    "publishing_date": "2026-12-16 18:33:00+00:00",
+    "title": "Tesla’s advanced driving system approved for Portugal"
   }
 }

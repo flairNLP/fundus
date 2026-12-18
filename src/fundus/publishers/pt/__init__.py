@@ -1,6 +1,6 @@
 from fundus.publishers.base_objects import Publisher, PublisherGroup
 from fundus.scraping.filter import inverse, regex_filter
-from fundus.scraping.url import Sitemap
+from fundus.scraping.url import RSSFeed, Sitemap
 
 from .the_portugal_news import ThePortugalNewsParser
 
@@ -13,6 +13,20 @@ class PT(metaclass=PublisherGroup):
         domain="https://www.theportugalnews.com/",
         parser=ThePortugalNewsParser,
         sources=[
+            RSSFeed("https://www.theportugalnews.com/rss", languages={"en"}),
+            RSSFeed("https://www.theportugalnews.com/de/rss", languages={"de"}),
+            RSSFeed("https://www.theportugalnews.com/nl/rss", languages={"nl"}),
+            RSSFeed("https://www.theportugalnews.com/fr/rss", languages={"fr"}),
+            RSSFeed("https://www.theportugalnews.com/es/rss", languages={"es"}),
+            RSSFeed("https://www.theportugalnews.com/it/rss", languages={"it"}),
+            RSSFeed("https://www.theportugalnews.com/se/rss", languages={"sv"}),
+            RSSFeed("https://www.theportugalnews.com/pt/rss"),
+            RSSFeed("https://www.theportugalnews.com/pl/rss", languages={"pl"}),
+            RSSFeed("https://www.theportugalnews.com/fi/rss", languages={"fi"}),
+            RSSFeed("https://www.theportugalnews.com/br/rss", languages={"pt"}),
+            RSSFeed("https://www.theportugalnews.com/cs/rss", languages={"cs"}),
+            RSSFeed("https://www.theportugalnews.com/hu/rss", languages={"hu"}),
+            # Note that the sitemaps are no longer updated, but can provide articles from 01.2025 - 08.2025
             Sitemap(
                 "https://www.theportugalnews.com/sitemap-news.xml",
                 sitemap_filter=inverse(regex_filter("news-en.xml")),
@@ -46,7 +60,7 @@ class PT(metaclass=PublisherGroup):
             Sitemap(
                 "https://www.theportugalnews.com/sitemap-news.xml",
                 sitemap_filter=inverse(regex_filter("news-se.xml")),
-                languages={"se"},
+                languages={"sv"},
             ),
             Sitemap(
                 "https://www.theportugalnews.com/sitemap-news.xml",
@@ -90,7 +104,7 @@ class PT(metaclass=PublisherGroup):
             Sitemap(
                 "https://www.theportugalnews.com/sitemap-news.xml",
                 sitemap_filter=inverse(regex_filter("news-br.xml")),
-                languages={"br"},
+                languages={"pt"},
             ),
         ],
         impersonate="chrome",
