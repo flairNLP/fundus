@@ -4,7 +4,7 @@ from typing import Any, Dict, Iterator, List, Optional
 
 from lxml.etree import XPath
 
-from fundus.parser import ArticleBody, BaseParser, Image, ParserProxy, attribute
+from fundus.parser import ArticleBody, BaseParser, Image, ParserProxy, attribute, function
 from fundus.parser.utility import (
     extract_article_body_with_selector,
     generic_author_parsing,
@@ -93,8 +93,8 @@ class ZwanzigMinutenParser(ParserProxy):
                 for value in node:
                     yield from ZwanzigMinutenParser.V1_2._iter_next_data_images(value)
 
-        def _base_setup(self, html: str) -> None:
-            super()._base_setup(html)
+        @function(priority=0)
+        def _fill_image_srcsets(self) -> None:
             # Images are lazy-loaded: the server-rendered <img> only carries a placeholder, the actual image URLs
             # are only part of the __NEXT_DATA__ JSON. Fill the placeholders' srcset from there, matched by caption.
             if not (next_data := self._next_data_selector(self.precomputed.doc)):
