@@ -51,5 +51,70 @@
       "CFP",
       "business news"
     ]
+  },
+  "V2": {
+    "authors": [
+      "Jeff Cox"
+    ],
+    "body": {
+      "summary": [],
+      "sections": [
+        {
+          "headline": [],
+          "paragraphs": [
+            "President Donald Trump suggested Saturday that there could be a bright spot in the latest incursion into the FBI computer database.",
+            "The president confirmed in an interview with Fox News that a system has been breached that houses information used by law enforcement at all levels to share criminal justice information.",
+            "The hackers accessed the National Criminal Information Center (NCIC), a database that includes FBI fingerprint records, wanted persons, violent felons, missing persons and related information, two people familiar with the matter told MS NOW. The database is restricted to law enforcement use but not classified and it is unclear what data was extracted.",
+            "CNN had first reported on the suspected hack, citing sources familiar with the issue.",
+            "In a wide-ranging interview on Fox, Trump said there could be upside from the news.",
+            "\"Maybe we'll learn about the voter fraud, all the voter fraud that took place,\" he said. \"I always like to put things on a positive spin.\"",
+            "This would be the second recent intrusion into the FBI system; the previous one came in September, when a group known as \"ShinyHunters\" broke into an FBI jobs website. The result compromised data on current and former FBI employees and shut down part of the agency's operations until the issue was resolved.",
+            "Trump said it's possible there could be information gleaned from the latest hack.",
+            "\"I wonder who's doing it, because wouldn't it be great to learn about Russia, Russia, Russia?\" he said. \"People should hear about it, because it actually put our country in danger, and so maybe we'll learn things that we wouldn't have learned otherwise.\"",
+            "The FBI did not immediately respond to a CNBC request for comment."
+          ]
+        }
+      ]
+    },
+    "images": [
+      {
+        "versions": [
+          {
+            "url": "https://image.cnbcfm.com/api/v1/image/108556666-17951972432026-11-20t175115z_1355872127_rc2troappj32_rtrmadp_0_usa-trump.jpeg?v=1795197271",
+            "query_width": null,
+            "size": {
+              "width": 3500,
+              "height": 2432
+            },
+            "type": "image/jpeg"
+          }
+        ],
+        "is_cover": true,
+        "description": "US President Donald Trump speaks during a press conference after returning from Asia, in the James S. Brady Press Briefing Room at the White House in Washington, DC, US, November 20, 2026. REUTERS/Evelyn Hockstein",
+        "caption": "US President Donald Trump speaks during a press conference after returning from Asia, in the James S. Brady Press Briefing Room at the White House in Washington, DC, US, Nov. 20, 2026.",
+        "authors": [
+          "Evelyn Hockstein",
+          "Reuters"
+        ],
+        "position": 542
+      }
+    ],
+    "publishing_date": "2026-11-21 16:57:17+00:00",
+    "title": "Trump says there could be a 'positive spin' from the latest FBI database hack",
+    "topics": [
+      "Economy",
+      "Politics",
+      "Technology",
+      "Cybersecurity",
+      "Laws",
+      "Crime",
+      "Donald Trump",
+      "Donald J. Trump",
+      "Fraud and false statements",
+      "Court decisions",
+      "Computer crime",
+      "National security",
+      "Hacking"
+    ]
   }
 }
