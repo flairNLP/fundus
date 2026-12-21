@@ -118,33 +118,6 @@
       {
         "versions": [
           {
-            "url": "https://cdn.ex.co/transformations-account/production/99589e92-e6b5-4a6b-8db4-bb0120ace3e1/71007200-7300-4b00-a600-570049004500/thumbnail-270.webp",
-            "query_width": null,
-            "size": {
-              "width": 480,
-              "height": 0
-            },
-            "type": "image/webp"
-          },
-          {
-            "url": "https://cdn.ex.co/transformations-account/production/99589e92-e6b5-4a6b-8db4-bb0120ace3e1/71007200-7300-4b00-a600-570049004500/thumbnail-360.webp",
-            "query_width": null,
-            "size": {
-              "width": 640,
-              "height": 0
-            },
-            "type": "image/webp"
-          }
-        ],
-        "is_cover": true,
-        "description": "Can We Cure The Common Cold?...",
-        "caption": "Related: Can We Cure The Common Cold?...",
-        "authors": [],
-        "position": 301
-      },
-      {
-        "versions": [
-          {
             "url": "https://static.independent.co.uk/2026/10/09/15/01M4GDG8XVPDPB7W8J0E9RYMAJ.jpg?quality=75&width=320&crop=3%3A2%2Csmart&auto=webp",
             "query_width": null,
             "size": {
