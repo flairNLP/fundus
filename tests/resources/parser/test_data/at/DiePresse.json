@@ -82,5 +82,49 @@
     "topics": [
       "Gastkommentar"
     ]
+  },
+  "V2": {
+    "authors": [
+      "Die Presse"
+    ],
+    "body": {
+      "summary": [
+        "Die Ukraine hat nach eigenen Angaben bei einem Angriff auf einen russischen Luftwaffenstützpunkt fünf Kampfflugzeuge beschädigt. Moskau äußerte sich zunächst nicht zu der Attacke im russischen Hinterland."
+      ],
+      "sections": [
+        {
+          "headline": [],
+          "paragraphs": [
+            "(som)Die Ukraine führt ihre Angriffe auf russische Militäreinrichtungen im Hinterland fort. Bei einem Angriff auf einen wichtigen Stützpunkt der russischen Luftstreitkräfte seien fünf Flugzeuge beschädigt worden, teilte der ukrainische Generalstab am Mittwoch mit. Russland äußerte sich zunächst nicht über die Attacke.",
+            "Bei dem Ziel soll es sich um den Luftwaffenstützpunkt Sawaslejka im Gebiet Nischni Nowgorod östlich von Moskau gehandelt haben. Von diesem Flughafen steigen regelmäßig Kampfflugzeuge auf, die Raketen auf die Ukraine abschießen. Drei MiG-31-Jets – die zum Abschuss von Hyperschallraketen eingesetzt werden – und zwei Su-34-Jagdbomber wurden „für einige Zeit“ außer Gefecht gesetzt, teilte der Generalstab mit.",
+            "Die Operation erfolgte im Anschluss an eine Reihe von aufsehenerregenden Angriffen ukrainischer Streitkräfte in den vergangenen Tagen, bei denen zwei russische Schiffe in libyschen Gewässern und ein russisches Schiff im Finnischen Meerbusen getroffen wurden. Letzte Woche zerstörte die Ukraine nach mehreren Angriffen den Straßenabschnitt der für Russland so wichtigen Brücke zur Krim-Halbinsel. Kiew führt auch die Angriffe auf russische Raffinerien fort. In sozialen Medien war zu sehen, wie es an mehreren Raffineriestandorten in Russland brannte. Russland attackierte seinerseits in der Nacht auf Mittwoch Gasförderanlagen in der Region Poltawa und ein Wärmekraftwerk."
+          ]
+        }
+      ]
+    },
+    "images": [
+      {
+        "versions": [
+          {
+            "url": "https://img.diepresse.com/public/incoming/w33w6w-afp48yp2ctjpg/alternates/WEBP_LANDSCAPE_588/AFP_48YP2CT.jpg",
+            "query_width": null,
+            "size": {
+              "width": 588,
+              "height": 392
+            },
+            "type": "image/jpeg"
+          }
+        ],
+        "is_cover": true,
+        "description": "Die Olenja-Luftwaffenbasis in Murmansk (Beispielbild).",
+        "caption": "Die Olenja-Luftwaffenbasis in Murmansk (Beispielbild).",
+        "authors": [
+          "APA / AFP"
+        ],
+        "position": 536
+      }
+    ],
+    "publishing_date": "2026-11-25 17:18:55+01:00",
+    "title": "Ukraine greift russische Luftwaffenbasis an"
   }
 }
