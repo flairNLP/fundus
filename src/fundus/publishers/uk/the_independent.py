@@ -123,7 +123,7 @@ class TheIndependentParser(ParserProxy):
                 image_selector=CSSSelector(
                     "figure > div:not(.hero-video-player) > img, div[data-gallery-length] > img, figure > img,"
                     # product photos of IndyBest reviews
-                    "div.js-product-left-card-summary > div > img"
+                    "div.js-product-left-card-summary > div > img, div#product-top-content article > div > div > img"
                 ),
                 upper_boundary_selector=XPath("//article | //div[@id='main'] | //div[@id='articleContent']"),
                 author_selector=re.compile(r"(?P<credits>(\([^)]*\)\s?)+$)"),
