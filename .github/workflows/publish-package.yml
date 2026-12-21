@@ -54,7 +54,7 @@ jobs:
     needs:
       - test
       - lint
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v6
@@ -114,7 +114,7 @@ jobs:
     name: Install and test TestPyPi distribution
     needs:
       - publish-to-testpypi
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v6

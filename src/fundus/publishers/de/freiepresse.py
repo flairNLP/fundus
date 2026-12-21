@@ -72,7 +72,7 @@ class FreiePresseParser(ParserProxy):
 
     class V1_1(V1):
         VALID_UNTIL = datetime.date(2026, 11, 24)
-        _paragraph_selector = CSSSelector("#artikel-content p:not(.bold)")
+        _paragraph_selector: XPath = CSSSelector("#artikel-content p:not(.bold)")
 
         @attribute
         def images(self) -> List[Image]:
